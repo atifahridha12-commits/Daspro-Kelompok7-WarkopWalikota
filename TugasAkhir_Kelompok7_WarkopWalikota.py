@@ -97,3 +97,40 @@ def zahra_pilih_menu():
     else:
         print("Pesanan dibatalkan.")
         return 0, 0, 0, "", False
+
+# BAGIAN 2 - ATIFAH
+# DISKON DAN BIAYA TAMBAHAN
+# Identitas pembuat fungsi: Atifah
+def atifah_hitung_diskon(subtotal, makanan, minuman, voucher):
+
+    diskon_khusus = 0
+    diskon_voucher = 0
+    biaya_layanan = 0
+
+    if makanan == minuman and makanan > 0:
+        diskon_khusus = subtotal * 10 // 100
+
+    if voucher:
+        diskon_voucher = 5000
+
+    # Biaya layanan gratis jika pelanggan tidak mendapat diskon lain.
+    if diskon_khusus > 0 or diskon_voucher > 0:
+        biaya_layanan = 2000
+
+    total = subtotal - diskon_khusus - diskon_voucher + biaya_layanan
+
+    return diskon_khusus, diskon_voucher, biaya_layanan, total
+
+
+# BAGIAN 3 - ATIFAH
+# VALIDASI KODE VOUCHER
+# Identitas pembuat fungsi: Atifah
+def atifah_cek_voucher(nama, kode):
+
+    tiga_huruf = nama[:3]
+    huruf_balik = tiga_huruf[::-1]
+
+    if len(kode) == 10 and kode[-3:] == huruf_balik:
+        return True
+    else:
+        return False
