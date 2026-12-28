@@ -13,3 +13,87 @@ nama_menu = ["Kopi Susu Gula Aren", "Es Teh Tarik", "Pisang Epe Cokelat Keju", "
 kategori = ["Minuman Dingin", "Minuman Dingin", "Makanan", "Makanan"]
 harga = [15000, 12000, 18000, 10000]
 stok = [10, 8, 5, 12]
+
+# BAGIAN 1 - ZAHRA
+# MENU DAN VALIDASI STOK
+# Identitas pembuat fungsi: Zahra
+def zahra_pilih_menu():
+
+    jumlah_pesan = [0, 0, 0, 0]
+
+    subtotal = 0
+    makanan = 0
+    minuman = 0
+    detail = ""
+
+    while True:
+
+        print("\n===== MENU WARKOP WALIKOTA =====")
+
+        for i in range(4):
+            print(kode_menu[i], nama_menu[i], "Rp", harga[i], "Stok:", stok[i])
+
+        print("0. Selesai")
+
+        pilihan = input("Pilih menu: ")
+
+        if pilihan == "0":
+            break
+
+        if pilihan.isdigit():
+
+            pilihan = int(pilihan)
+
+            if pilihan >= 1 and pilihan <= 4:
+
+                indeks = pilihan - 1
+
+                jumlah = input("Jumlah porsi: ")
+
+                if jumlah.isdigit():
+
+                    jumlah = int(jumlah)
+
+                    if jumlah > 0 and jumlah <= stok[indeks] - jumlah_pesan[indeks]:
+
+                        jumlah_pesan[indeks] += jumlah
+                        subtotal += harga[indeks] * jumlah
+
+                        if kategori[indeks] == "Makanan":
+                            makanan += jumlah
+                        else:
+                            minuman += jumlah
+
+                        detail += nama_menu[indeks] + " x " + str(jumlah) + "\n"
+
+                        print("Pesanan berhasil ditambahkan.")
+
+                    else:
+                        print("Stok tidak cukup.")
+
+                else:
+                    print("Masukkan angka yang benar.")
+
+            else:
+                print("Kode menu tidak tersedia.")
+
+        else:
+            print("Input tidak valid.")
+
+    if subtotal == 0:
+        return 0, 0, 0, "", False
+
+    print("Subtotal: Rp", subtotal)
+
+    konfirmasi = input("Konfirmasi pesanan (Y/T): ").upper()
+
+    if konfirmasi == "Y":
+
+        for i in range(4):
+            stok[i] -= jumlah_pesan[i]
+
+        return subtotal, makanan, minuman, detail, True
+
+    else:
+        print("Pesanan dibatalkan.")
+        return 0, 0, 0, "", False
