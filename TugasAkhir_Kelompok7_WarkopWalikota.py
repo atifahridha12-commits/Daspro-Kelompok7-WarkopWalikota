@@ -235,5 +235,5 @@ while True:
                 print("Voucher tidak valid.")
 
             diskon, potongan, biaya, total = atifah_hitung_diskon(subtotal, makanan, minuman, voucher_valid)
-
+            
             hikma_laporan_harian("struk", nama, detail, subtotal, diskon, potongan, biaya, total)
