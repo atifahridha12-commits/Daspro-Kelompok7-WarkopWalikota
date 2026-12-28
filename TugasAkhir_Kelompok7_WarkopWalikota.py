@@ -134,3 +134,106 @@ def atifah_cek_voucher(nama, kode):
         return True
     else:
         return False
+
+# BAGIAN 4 - HIKMA
+# CETAK STRUK DAN TUTUP KASIR
+# Identitas pembuat fungsi: Hikma
+def hikma_laporan_harian(aksi, nama="", detail="", subtotal=0, diskon=0, voucher=0, biaya=0, total=0):
+
+    if aksi == "struk":
+
+        print("\n===== STRUK WARKOP WALIKOTA =====\n")
+        print("Nama pelanggan:", nama)
+        print("Detail pesanan:")
+        print(detail)
+        print("Subtotal: Rp", subtotal)
+        print("Diskon khusus: Rp", diskon)
+        print("Diskon voucher: Rp", voucher)
+        print("Biaya layanan: Rp", biaya)
+        print("TOTAL: Rp", total)
+        
+        file = open("laporan_warkop_walikota.txt", "a")
+
+        file.write("Pelanggan: " + nama + "\n")
+        file.write("Detail pesanan:\n")
+        file.write(detail)
+        file.write("Subtotal: " + str(subtotal) + "\n")
+        file.write("Diskon khusus: " + str(diskon) + "\n")
+        file.write("Diskon voucher: " + str(voucher) + "\n")
+        file.write("Biaya layanan: " + str(biaya) + "\n")
+        file.write("TOTAL = " + str(total) + "\n")
+        file.write("------------------------------\n")
+
+        file.close()
+
+        print("Transaksi berhasil disimpan.")
+
+    elif aksi == "tutup":
+
+        pendapatan = 0
+        transaksi = 0
+
+        # Membuat file laporan jika belum ada.
+        file = open("laporan_warkop_walikota.txt", "a")
+        file.close()
+
+        # Membaca seluruh transaksi yang sudah tersimpan.
+        file = open("laporan_warkop_walikota.txt", "r")
+
+        for baris in file:
+
+            baris = baris.strip()
+
+            # Mengambil angka hanya dari baris TOTAL.
+            if baris.startswith("TOTAL ="):
+
+                bagian_total = baris.split("=", 1)
+
+                if len(bagian_total) == 2:
+                    angka = bagian_total[1].strip()
+
+                    if angka.isdigit():
+                        pendapatan += int(angka)
+                        transaksi += 1
+
+        file.close()
+
+        print("\n===== LAPORAN HARIAN =====")
+        print("Jumlah transaksi:", transaksi)
+        print("Total pendapatan: Rp", pendapatan)
+        print("Kasir ditutup.")
+
+
+# BAGIAN 5 - HIKMA
+# PROGRAM UTAMA
+print("SELAMAT DATANG DI WARKOP WALIKOTA")
+
+while True:
+
+    nama = input("\nNama pelanggan (TUTUP KASIR untuk selesai): ").strip().upper()
+
+    if nama == "TUTUP KASIR":
+        hikma_laporan_harian("tutup")
+        break
+
+    elif len(nama) < 3:
+        print("Nama minimal 3 huruf.")
+
+    else:
+
+        subtotal, makanan, minuman, detail, status = zahra_pilih_menu()
+
+        if status:
+
+            kode = input("Masukkan voucher: ").strip().upper()
+
+            voucher_valid = atifah_cek_voucher(nama, kode)
+
+            if voucher_valid:
+                print("Voucher valid!")
+            else:
+                print("Voucher tidak valid.")
+
+            diskon, potongan, biaya, total = atifah_hitung_diskon(subtotal, makanan, minuman, voucher_valid)
+
+            hikma_laporan_harian("struk", nama, detail, subtotal, diskon, potongan, biaya, total)
